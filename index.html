@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+background:linear-gradient(180deg,#000000,#020617,#030014);
+font-family:Arial,Helvetica,sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+color:white;
+overflow:hidden;
+}
+
+/* ROCKET */
+.rocket{
+position:absolute;
+width:2px;
+height:16px;
+background:white;
+bottom:0;
+animation:launch 1.8s linear forwards;
+}
+
+@keyframes launch{
+0%{transform:translateY(0)}
+100%{transform:translateY(-70vh)}
+}
+
+/* PARTICLES */
+.particle{
+position:absolute;
+width:4px;
+height:4px;
+border-radius:50%;
+animation:explode 1.1s ease-out forwards;
+}
+
+@keyframes explode{
+0%{opacity:1}
+100%{
+transform:translate(var(--x),var(--y)) scale(0);
+opacity:0;
+}
+}
+
+/* FLOWERS */
+.flower{
+position:absolute;
+opacity:.7;
+animation:float 8s linear infinite;
+}
+@keyframes float{
+0%{transform:translateY(100vh)}
+100%{transform:translateY(-10vh)}
+}
+
+/* Cake */
+.cake{
+position:relative;
+cursor:pointer;
+margin-bottom:10px;
+z-index:10;
+}
+
+.layer{
+width:130px;
+height:35px;
+border-radius:10px;
+background:#ff4fd8;
+margin:auto;
+}
+.layer2{
+width:160px;
+height:40px;
+background:#a855f7;
+margin-top:-8px;
+}
+
+.candle{
+width:6px;
+height:25px;
+background:white;
+position:absolute;
+top:-25px;
+left:50%;
+transform:translateX(-50%);
+}
+.flame{
+width:8px;
+height:8px;
+background:orange;
+border-radius:50%;
+position:absolute;
+top:-8px;
+left:-1px;
+animation:flicker .4s infinite alternate;
+}
+
+@keyframes flicker{
+from{transform:scale(1)}
+to{transform:scale(1.2)}
+}
+
+.clickText{
+margin-top:10px;
+color:#ffb3ff;
+text-align:center;
+z-index:10;
+}
+
+/* Confetti */
+.confetti{
+position:absolute;
+width:6px;
+height:6px;
+animation:confetti 1.8s linear forwards;
+}
+
+@keyframes confetti{
+100%{transform:translateY(500px) rotate(360deg);opacity:0}
+}
+
+/* Card */
+.cardContainer{
+position:absolute;
+perspective:1000px;
+display:none;
+z-index:100;
+}
+
+.card{
+width:90vw;
+max-width:340px;
+height:65vh;
+max-height:300px;
+position:relative;
+transform-style:preserve-3d;
+transition:.8s;
+}
+
+.card.open{transform:rotateY(180deg);}
+
+.front,.inside{
+position:absolute;
+width:100%;
+height:100%;
+background:#0a0a0a;
+border:2px solid #ff00ff;
+border-radius:12px;
+backface-visibility:hidden;
+box-sizing:border-box;
+}
+
+.front{
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:18px;
+text-align:center;
+padding:15px;
+}
+
+.inside{
+transform:rotateY(180deg);
+padding:12px;
+overflow-y:auto;
+}
+
+.inside p{
+font-size:13px;
+line-height:1.4;
+}
+
+/* Second cake */
+.secondCake{
+font-size:30px;
+cursor:pointer;
+text-align:center;
+margin-top:8px;
+}
+
+.secondMessage{
+display:none;
+margin-top:8px;
+font-size:14px;
+color:#ffb3ff;
+text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="cake" id="cake">
+<div class="candle"><div class="flame"></div></div>
+<div class="layer"></div>
+<div class="layer layer2"></div>
+</div>
+
+<div class="clickText">
+I know you like Fireworks that's why I designed this🥹<br>
+Click the cake 🎂
+</div>
+
+<div class="cardContainer" id="cardContainer">
+<div class="card" id="card">
+
+<div class="front"></div>
+
+<div class="inside">
+<p>
+Happy Birthday Sania 🎉🎉🎉🎈🥳🎁🎂🎁🥳🎈🎉🎉🎉 <br></br>
+Happy Birthday to you jeee cake shake hai to phr bulao jeee 😩🤌🏻
+Boni, Tiddi, Piddi, Namuni, Moti, Chibbi, Little Troublemaker, Tiny 🐁
+Wishing you your special day. So so so so so so so so so so so so so…… Thankful to ALLAH Pak to have you!!!🥹🌸
+ALLAH Pak apko hamesha khush rakhy, Abad Rakhy, Salamat rakhy, har mushkil dur kry apki, sehat ata kry apko, Apko kamyaab kry, Apki har khuwahish pury kry, Apko mazeed naik banaye, Proud of you kinni🌸 So so so so so…… Happy to have you!🥹
+I’ll alway be there for ya, You’re more precious than ♾️💎, You’re special like this 🌸, You’re pretty like this 🌹, You’re soft like this 🌷
+You’re the best 🌸🤜🏻 (Iska reply na aya to larai😒 moti). Khub sari mehnat krein and make your family proud 🥺🌸 (We are also family right. You always say that). I’m always here for you in every situation Choti. Seeing you successful make me feel most happiest and proud person🥺🫠. Wishing you this sweet day namuni🌸
+
+</p>
+
+<div class="secondCake" onclick="secondWish()">🎂</div>
+<p style="text-align:center;">Click again</p>
+
+<div class="secondMessage" id="secondMessage">
+🎉 Happy Birthday Again Chibbi! 🎂
+</div>
+
+</div>
+</div>
+</div>
+
+<script>
+
+/* MOBILE DETECTION */
+const isMobile = window.innerWidth < 768;
+
+/* REDUCED CONFIG */
+const CONFIG = {
+rockets: isMobile ? 1 : 3,
+particles: isMobile ? 15 : 60,
+flowers: isMobile ? 15 : 50,
+confetti: isMobile ? 40 : 120,
+interval: isMobile ? 1200 : 600
+};
+
+/* FIREWORK */
+function launchRocket(){
+let r=document.createElement("div");
+r.className="rocket";
+r.style.left=Math.random()*100+"vw";
+document.body.appendChild(r);
+
+setTimeout(()=>{
+let rect=r.getBoundingClientRect();
+explode(rect.left,rect.top);
+r.remove();
+},1600);
+}
+
+function explode(x,y){
+for(let i=0;i<CONFIG.particles;i++){
+let p=document.createElement("div");
+p.className="particle";
+
+p.style.left=x+"px";
+p.style.top=y+"px";
+p.style.setProperty("--x",(Math.random()-0.5)*250+"px");
+p.style.setProperty("--y",(Math.random()-0.5)*250+"px");
+
+p.style.background=["#ff00ff","#a855f7","#ffd700"][Math.floor(Math.random()*3)];
+
+document.body.appendChild(p);
+setTimeout(()=>p.remove(),1100);
+}
+}
+
+/* LOOP */
+setInterval(()=>{
+for(let i=0;i<CONFIG.rockets;i++){
+launchRocket();
+}
+},CONFIG.interval);
+
+/* FLOWERS */
+function startFlowers(){
+for(let i=0;i<CONFIG.flowers;i++){
+let f=document.createElement("div");
+f.className="flower";
+f.innerHTML="🌸";
+f.style.left=Math.random()*100+"vw";
+f.style.fontSize=16+Math.random()*14+"px";
+document.body.appendChild(f);
+}
+}
+
+/* CONFETTI */
+function launchConfetti(){
+for(let i=0;i<CONFIG.confetti;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"vw";
+c.style.background=["#ff00ff","#a855f7","#ff4fd8"][Math.floor(Math.random()*3)];
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),1800);
+}
+}
+
+/* INTERACTION */
+cake.onclick=()=>{
+launchConfetti();
+startFlowers();
+cardContainer.style.display="block";
+setTimeout(()=>card.classList.add("open"),300);
+}
+
+function secondWish(){
+launchConfetti();
+secondMessage.style.display="block";
+}
+
+</script>
+
+</body>
+</html>
